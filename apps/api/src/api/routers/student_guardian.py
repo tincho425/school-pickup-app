@@ -9,11 +9,14 @@ from api.models.student import Student, StudentGuardianAssociation
 router = APIRouter(prefix="/students", tags=["students"])
 
 @router.get("/{student_id}/guardians", response_model=list[dict])
-async def get_student_guardians(student_id: int, session: AsyncSession = Depends(get_session)):
+async def get_student_guardians(student_id: int, session: AsyncSession = Depends(get_session), limit: int = 100, offset: int = 0):
     """Get guardians for a student."""
     stmt = (
         select(Student)
+        .order(StudentGuardianAssociation.guardian_id)
         .where(Student.id == student_id)
+        .offset(offset)
+        .limit(limit)
         .options(selectinload(Student.guardian_links).selectinload(StudentGuardianAssociation.guardian))
     )
     result = await session.execute(stmt)

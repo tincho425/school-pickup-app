@@ -10,9 +10,9 @@ router = APIRouter(prefix="/guardians", tags=["guardians"])
 
 
 @router.get("/", response_model=list[GuardianRead])
-async def list_guardians(session: AsyncSession = Depends(get_session)):
+async def list_guardians(session: AsyncSession = Depends(get_session), limit: int = 100, offset: int = 0) -> list[Guardian]:
     """List guardians."""
-    result = await session.execute(select(Guardian))
+    result = await session.execute(select(Guardian).order_by(Guardian.id, Guardian.name).offset(offset).limit(limit))
     return list(result.scalars().all())
 
 @router.get("/{guardian_id}", response_model=GuardianRead)

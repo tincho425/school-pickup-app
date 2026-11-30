@@ -9,8 +9,8 @@ from api.schemas.school import SchoolCreate, SchoolRead, SchoolUpdate
 router = APIRouter(prefix="/schools", tags=["schools"])
 
 @router.get("/", response_model=list[SchoolRead])
-async def list_schools(session: AsyncSession = Depends(get_session)) -> list[School]:
-		result = await session.execute(select(School))
+async def list_schools(session: AsyncSession = Depends(get_session), limit: int = 100, offset: int = 0) -> list[School]:
+		result = await session.execute(select(School).order_by(School.id, School.name).offset(offset).limit(limit))
 		return list(result.scalars().all())
 
 

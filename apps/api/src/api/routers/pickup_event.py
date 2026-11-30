@@ -10,9 +10,9 @@ from api.services.pickup_event import create_pickup_event_service
 router = APIRouter(prefix="/pickup-events", tags=["pickup-events"])
 
 @router.get("/", response_model=list[PickupEventRead])
-async def list_pickup_events(session: AsyncSession = Depends(get_session)) -> list[PickupEvent]:
+async def list_pickup_events(session: AsyncSession = Depends(get_session), limit: int = 100, offset: int = 0) -> list[PickupEvent]:
     """List pickup events."""
-    result = await session.execute(select(PickupEvent))
+    result = await session.execute(select(PickupEvent).order_by(PickupEvent.id, PickupEvent.pickup_time.desc()).offset(offset).limit(limit))
     return list(result.scalars().all())
   
 @router.get("/{pickup_event_id}", response_model=PickupEventRead)

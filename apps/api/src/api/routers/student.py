@@ -11,8 +11,8 @@ router = APIRouter(prefix="/students", tags=["students"])
 
 
 @router.get("/", response_model=list[StudentRead])
-async def list_students(session: AsyncSession = Depends(get_session)) -> list[Student]:
-	result = await session.execute(select(Student))
+async def list_students(session: AsyncSession = Depends(get_session), limit: int = 100, offset: int = 0) -> list[Student]:
+	result = await session.execute(select(Student).order_by(Student.id,Student.name).offset(offset).limit(limit))
 	return list(result.scalars().all())
 
 
