@@ -3,6 +3,11 @@ from fastapi import FastAPI
 import os
 
 from api.routers.student import router as student_router
+from api.routers.school import router as school_router
+from api.routers.guardian import router as guardian_router
+from api.routers.pickup_event import router as pickup_event_router
+from api.routers.student_guardian import router as student_guardian_router
+
 from .config import DATABASE_URL_SYNC
 
 app = FastAPI()
@@ -26,3 +31,7 @@ async def health_check() -> dict:
             await conn.close()
       
 app.include_router(student_router)
+app.include_router(school_router)
+app.include_router(guardian_router)
+app.include_router(pickup_event_router)
+app.include_router(student_guardian_router)

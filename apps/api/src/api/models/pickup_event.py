@@ -7,7 +7,7 @@ class PickupEvent(Base):
     __tablename__ = "pickup_events"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    pickup_time: Mapped[datetime] = mapped_column(nullable=False)
+    pickup_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     pickup_location: Mapped[str] = mapped_column(String(255), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC))
