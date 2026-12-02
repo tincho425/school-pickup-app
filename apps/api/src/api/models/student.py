@@ -9,7 +9,7 @@ class Student(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
-    email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
+    email_address: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     phone_number: Mapped[str] = mapped_column(String(20), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC))
@@ -22,7 +22,7 @@ class Student(Base):
     pickup_events: Mapped[List["PickupEvent"]] = relationship("PickupEvent", back_populates="student")
 
     def __repr__(self) -> str:
-        return f"<Student(id={self.id}, name={self.name}, email={self.email})>"
+        return f"<Student(id={self.id}, name={self.name}, email_address={self.email_address}, phone_number={self.phone_number})>"
       
 class StudentGuardianAssociation(Base):
     __tablename__ = "student_guardian_association"

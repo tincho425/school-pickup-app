@@ -12,7 +12,7 @@ async def test_pickup_event_rejected_without_can_pickup(client):
   school_id = school_resp.json()["id"]
   
   # Create a student and a guardian
-  student_data = {"name": "Test Student", "email": "test@student.com", "phone_number": "1234567890", "school_id": school_id}
+  student_data = {"name": "Test Student", "email_address": "test@student.com", "phone_number": "1234567890", "school_id": school_id}
   guardian_data = {"name": "Test Guardian", "email": "test@guardian.com", "phone_number": "0987654321"}
 
   student_resp = await client.post("/students/", json=student_data)
@@ -48,7 +48,7 @@ async def test_pickup_event_allowed_with_can_pickup(client):
   school_id = school_resp.json()["id"]
 
   # Create a student and a guardian
-  student_data = {"name": "Test Student", "email": "test@student.com", "phone_number": "1234567890", "school_id": school_id}
+  student_data = {"name": "Test Student", "email_address": "test@student.com", "phone_number": "1234567890", "school_id": school_id}
   guardian_data = {"name": "Test Guardian", "email": "test@guardian.com", "phone_number": "0987654321"}
   
   student_resp = await client.post("/students/", json=student_data)

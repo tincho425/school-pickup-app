@@ -23,7 +23,7 @@ export default async function StudentDetails({ params }: { params: Promise<{ stu
     <div>
       <h1>Student Details</h1>
       <p>Name: {student.name}</p>
-      <p>Email: {student.email}</p>
+      <p>Email: {student.email_address}</p>
       <p>Phone: {student.phone_number}</p>
     </div>
   )

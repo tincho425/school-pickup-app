@@ -417,8 +417,8 @@ export interface components {
         StudentCreate: {
             /** Name */
             name: string;
-            /** Email */
-            email: string;
+            /** Email Address */
+            email_address: string;
             /** Phone Number */
             phone_number?: string | null;
             /**
@@ -434,8 +434,8 @@ export interface components {
         StudentRead: {
             /** Name */
             name: string;
-            /** Email */
-            email: string;
+            /** Email Address */
+            email_address: string;
             /** Phone Number */
             phone_number?: string | null;
             /** Id */
@@ -460,8 +460,8 @@ export interface components {
         StudentUpdate: {
             /** Name */
             name?: string | null;
-            /** Email */
-            email?: string | null;
+            /** Email Address */
+            email_address?: string | null;
             /** Phone Number */
             phone_number?: string | null;
             /**
