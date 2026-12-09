@@ -1,11 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.exc import IntegrityError
 
 from api.dependencies import get_session
 from api.models.student import Student
 from api.schemas.student import StudentCreate, StudentRead, StudentUpdate
 
+from api.exceptions import SchoolNotFoundException
 
 router = APIRouter(prefix="/students", tags=["students"])
 
@@ -29,11 +31,15 @@ async def create_student(
 	student_data: StudentCreate,
 	session: AsyncSession = Depends(get_session),
 ) -> Student:
-	student = Student(**student_data.model_dump())
-	session.add(student)
-	await session.commit()
-	await session.refresh(student)
-	return student
+  student = Student(**student_data.model_dump())
+  try:
+    session.add(student)
+    await session.commit()
+    await session.refresh(student)
+    return student
+  except IntegrityError as e:
+    await session.rollback()
+    raise SchoolNotFoundException(school_id=student_data.school_id) from e
 
 
 @router.patch("/{id}", response_model=StudentRead)
